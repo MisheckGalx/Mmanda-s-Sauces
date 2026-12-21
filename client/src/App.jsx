@@ -8,21 +8,6 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // ── Delivery Banner ──────────────────────────────────────────
-  const [showBanner, setShowBanner] = useState(true);
-  const bannerMessages = [
-    '🚗 Free delivery in and around Clayville',
-    '📦 Bulk orders (10+) within 15km = FREE delivery',
-    '🎉 Get 10% OFF on bulk orders of 10+ units',
-  ];
-  const [bannerIndex, setBannerIndex] = useState(0);
-  useEffect(() => {
-    if (!showBanner) return;
-    const t = setInterval(() => setBannerIndex(prev => (prev + 1) % bannerMessages.length), 3000);
-    return () => clearInterval(t);
-  }, [showBanner]);
-  // ─────────────────────────────────────────────────────────────
-
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
@@ -217,6 +202,19 @@ function App() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ADVERT VIDEO */}
+      <section className="py-16 px-6 bg-black">
+        <video
+          className="w-full max-w-4xl mx-auto rounded-2xl"
+          src="/videos/advert.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+        />
       </section>
 
       {/* ABOUT - Story */}
@@ -777,21 +775,6 @@ function App() {
       >
         <Phone size={24} className="text-white" />
       </button>
-
-      {/* ── DELIVERY BANNER ── */}
-      {showBanner && (
-        <div className="fixed bottom-6 left-6 z-40 bg-green-600 text-white rounded-2xl shadow-xl p-4 max-w-xs w-64">
-          <p className="text-xs font-bold mb-1 uppercase tracking-wide">Delivery Info</p>
-          <p className="text-sm leading-relaxed">{bannerMessages[bannerIndex]}</p>
-          <button
-            onClick={() => setShowBanner(false)}
-            className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-sm"
-            style={{ background: '#f97316' }}
-          >
-            ×
-          </button>
-        </div>
-      )}
 
     </div>
   );
